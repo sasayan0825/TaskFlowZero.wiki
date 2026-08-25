@@ -27,7 +27,8 @@ TaskFlowZeroは「フォルダ」単位でデータを管理します。プロ�
 📁（taskflowzero.html と同じフォルダ）
 ├── taskflowzero.html    ← 本体（これをブラウザで開く）
 └── 📁 plugin/           ← プラグインフォルダ（任意）
-    └── plugins.js       ← プラグインマニフェスト（自動生成）
+    ├── plugin_manifest.js  ← プラグイン一覧（自動生成）
+    └── plugin_loader.js    ← 読み込みロジック（自動生成）
 ```
 
 **本体フォルダとデータフォルダは別の場所でも構いません。** `taskflowzero.html` はどこに置いてもよく、起動時にデータの保存先フォルダを選択する方式です。
