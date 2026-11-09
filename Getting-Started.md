@@ -4,12 +4,13 @@
 
 | 項目 | 内容 |
 |---|---|
-| 対応ブラウザ | Google Chrome または Microsoft Edge（最新版推奨） |
-| 非対応 | Firefox / Safari / モバイルブラウザ |
+| 対応ブラウザ（PC） | Google Chrome または Microsoft Edge（最新版推奨） |
+| PCで非対応 | Firefox / Safari |
+| スマホ・タブレット | 「スマホモード」で閲覧と軽い更新が可能（v1.2.0〜） |
 
-非対応ブラウザが多い理由は、データの読み書きに **File System Access API** を使用しているためです。このAPIはChromium系ブラウザ（Chrome / Edge）以外では利用できません。
+PC版でChrome / Edgeが必要な理由は、データの読み書きに **File System Access API** を使用しているためです。このAPIはChromium系ブラウザ（Chrome / Edge）以外では利用できません。
 
-> 📱 スマートフォン・タブレットには対応していません。PCのChrome / Edge専用のツールです。
+> 📱 フォルダを選べない端末（iPhone・iPad の Safari、Android の Chrome など）で開くと、自動で「スマホモード」で起動します。この場合、データは端末のブラウザ内に保存され、PCとは「同期パッケージ」でやり取りします。詳しくは [スマホで使う](Mobile) を参照してください。
 
 ## フォルダ構成
 
@@ -22,7 +23,8 @@ TaskFlowZeroは「フォルダ」単位でデータを管理します。プロ�
 ├── avatars.json         ← メンバーのアバター画像（自動生成）
 └── 📁 files/            ← 添付ファイル（ファイル添付時に自動生成）
     ├── P1/
-    └── P2/
+    ├── P2/
+    └── _trash/          ← 添付ファイル整理で移したファイル（使ったときだけ生成）
 
 📁（taskflowzero.html と同じフォルダ）
 ├── taskflowzero.html    ← 本体（これをブラウザで開く）
@@ -35,18 +37,20 @@ TaskFlowZeroは「フォルダ」単位でデータを管理します。プロ�
 
 ### オフライン環境（インターネット接続不可）での利用
 
-インターネットに接続できない環境では、データフォルダに以下の2ファイルを置いてください。
+インターネットに接続できない環境では、**`taskflowzero.html` と同じフォルダ**に以下の2ファイルを置いてください。
 
 | ファイル | 用途 | 入手先 |
 |---|---|---|
-| `marked.min.js` | Markdownレンダリング | https://cdn.jsdelivr.net/npm/marked/marked.min.js |
-| `chart.min.js` | バーンダウンチャート | https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js（ファイル名を`chart.min.js`に変更） |
+| `marked.min.js` | Markdownレンダリング | https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js（ファイル名を`marked.min.js`に変更） |
+| `chart.min.js` | バーンダウンチャート | https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js（ファイル名を`chart.min.js`に変更） |
 
-両方とも配置しない場合はCDNからの読み込みを試みます。取得に失敗すると、Markdownプレビューとバーンダウンチャートが動作しません。
+CDNからの読み込みに失敗した場合に、同じフォルダのファイルへ自動で切り替わります。両方ともCDNにも置き場所にもないと、Markdownプレビューとバーンダウンチャートが動作しません。
+
+> v1.2.3〜、CDNから読み込む外部ライブラリ（marked・Chart.js・highlight.js）は、バージョンを固定し、改ざん検知（SRI）付きで読み込みます。ハッシュが一致しない場合は実行せず、marked・Chart.jsは上記のローカルファイルに切り替わります。入手先のURLは、上表のバージョンのものを使ってください。
 
 なお、以下の2つはオフライン環境でも支障ありません（自動フォールバックあり）。
 
-- **highlight.js**（コードのシンタックスハイライト）: CDN取得に失敗すると内蔵の自作ハイライターに自動的に切り替わります
+- **highlight.js**（コードのシンタックスハイライト）: CDN取得に失敗した場合や、ハッシュが一致しない場合は、内蔵の自作ハイライターに自動的に切り替わります
 - **Google Fonts**: 取得に失敗するとOSのシステムフォントで表示されます
 
 ## 初回起動

@@ -5,6 +5,7 @@
 - [はじめかた](Getting-Started)
 - [データの保存とバックアップ](Data-Management)
 - [チームでの共有と競合解決](Team-Collaboration)
+- [スマホで使う](Mobile)
 
 **基本操作**
 - [画面構成](Screen-Layout)
